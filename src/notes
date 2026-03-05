@@ -1,0 +1,96 @@
+1. How do you fetch products from an API using useEffect with async/await?
+
+You call the API inside useEffect and store the result in useState.
+
+useEffect(() => {
+  const fetchProducts = async () => {
+    const res = await fetch("https://fakestoreapi.com/products");
+    const data = await res.json();
+    setProducts(data);
+  };
+
+  fetchProducts();
+}, []);
+
+[] means the API runs only when the component loads.
+
+2. What is a controlled <select> in React?
+
+A controlled select means the selected value is controlled by React state.
+
+<select value={category} onChange={(e)=>setCategory(e.target.value)}>
+
+React controls the value instead of the DOM.
+
+3. Why do we keep the selected category in state?
+
+Because when the category changes:
+
+React updates state
+
+React re-renders UI
+
+Products can be filtered based on the state
+
+4. Why is a default value like "all" used?
+
+It allows:
+
+showing all products initially
+
+resetting filters easily
+
+Example:
+
+<option value="all">All Products</option>
+5. How do you filter products based on category?
+
+Using .filter().
+
+products.filter(product => product.category === selectedCategory)
+6. What is derived data?
+
+Derived data = data calculated from state
+
+Example:
+
+const filteredProducts = products.filter(...)
+
+We compute it inside the component before rendering.
+
+7. Why shouldn’t you modify the original array?
+
+React state must be immutable.
+
+Bad 
+
+products.splice()
+
+Good 
+
+products.filter()
+
+Because modifying state directly can cause unexpected bugs.
+
+8. How does React know to re-render when category changes?
+
+Because setCategory() updates state.
+
+React detects the change and re-renders the component automatically.
+
+9. How do you render <option> dynamically?
+
+Using .map().
+
+categories.map(cat => (
+  <option key={cat} value={cat}>
+    {cat}
+  </option>
+))
+10. How do you show "No products found"?
+
+Use conditional rendering.
+
+if(filteredProducts.length === 0){
+   return <p>No products found</p>
+}
